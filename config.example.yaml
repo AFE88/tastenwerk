@@ -6,10 +6,12 @@
 
 settings:
   language: auto                      # auto (Systemsprache) | de | en
+  mcp: true                           # Claude darf Regeln über den MCP-Server lesen und ändern
   tray: true                          # Symbol in der oberen Leiste
   notify: true                        # Benachrichtigungen beim Start/bei Fehlern
   abbreviation_case_sensitive: false  # „##Mail“ = „##mail“
   clipboard:                          # Zwischenablage-Verlauf
+    storage: disk                     # disk (Festplatte) | memory (Arbeitsspeicher, beim Abmelden weg)
     keep_hours: 336                   # Aufbewahrung in Stunden (336 = 2 Wochen), 0 = unbegrenzt; Angeheftetes bleibt
     clear_scope: never                # Zwischenablage automatisch leeren: never | secrets (nur Passwörter) | all
     clear_after: 60                   # … nach so vielen Sekunden ohne neue Kopie

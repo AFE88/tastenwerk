@@ -166,14 +166,15 @@ class Daemon:
         return out
 
     def reload(self, *_):
-        self.history.load()   # z. B. nach „Verlauf leeren“ in der Oberfläche
         try:
             self.config = cfgmod.load(self.config_path)
         except cfgmod.ConfigError as e:
             log.error("Konfiguration fehlerhaft, alte bleibt aktiv: %s", e)
             notify(tr("Tastenwerk: Konfiguration fehlerhaft"), str(e)[:300], urgent=True)
             self._mtimes = self._stat()
+            self.history.load()
             return True
+        self.history.load()   # „Verlauf leeren“ in der Oberfläche, neuer Speicherort
         self._mtimes = self._stat()
         self.apply(announce=True)
         return True

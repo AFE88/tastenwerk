@@ -66,7 +66,6 @@ class Preferences(Adw.PreferencesDialog):
             window.toast(tr("Sprache geändert – bitte Tastenwerk schließen und neu öffnen"))
         lang.connect("notify::selected", lang_changed)
         g.add(lang)
-        page.add(g)
 
         g = Adw.PreferencesGroup(title=tr("Verhalten"))
         self._switch(g, tr("Benachrichtigungen"), tr("Beim Start, bei Fehlern und während Claude arbeitet"), "notify", s)
@@ -134,6 +133,14 @@ class Preferences(Adw.PreferencesDialog):
         adv.add_row(to)
         g.add(adv)
         page.add(g)
+
+        g = Adw.PreferencesGroup(title=tr("Regeln mit Claude einrichten (MCP)"),
+                                 description=tr("Betrifft Claude Code, wenn Tastenwerk dort mit „tastenwerk mcp --install“ "
+                                             "eingetragen ist. Regeln, die Befehle ausführen können, legt Claude nur "
+                                             "ausgeschaltet an."))
+        self._switch(g, tr("Claude darf Regeln lesen und ändern"),
+                     tr("Aus: Der MCP-Server lehnt sofort jeden Zugriff ab"), "mcp", s, default=True)
+        page.add(g)
         self.add(page)
         self._check_claude()
 
@@ -152,6 +159,12 @@ class Preferences(Adw.PreferencesDialog):
         sw(tr("Verlauf mitschreiben"), tr("Aus: Es wird nichts mehr gespeichert, der bisherige Verlauf bleibt"), "history")
         sw(tr("Bilder merken"), tr("Kopierte Bilder und Bildschirmfotos"), "images")
         sw(tr("Eingefügtes nach oben"), tr("Ein eingefügter Eintrag rückt an die Spitze"), "move_to_top")
+        self.storage = Adw.ComboRow(title=tr("Speicherort"),
+                                    model=_string_list([tr("Festplatte"), tr("Arbeitsspeicher")]))
+        self.storage.set_selected(1 if c.get("storage") == "memory" else 0)
+        self.storage.connect("notify::selected", self._storage_changed)
+        g.add(self.storage)
+        self._storage_hint()
         from ..clipboard_defaults import CLEAR_SCOPES, keep_hours
         keep = [(1, tr("1 Stunde")), (4, tr("4 Stunden")), (8, tr("8 Stunden")), (24, tr("1 Tag")), (72, tr("3 Tage")),
                 (168, tr("1 Woche")), (336, tr("2 Wochen")), (720, tr("30 Tage")), (2160, tr("90 Tage")), (8760, tr("1 Jahr")),
@@ -219,6 +232,30 @@ class Preferences(Adw.PreferencesDialog):
         page.add(g)
         self._update_clip_stats()
         return page
+
+    def _storage_hint(self):
+        self.storage.set_subtitle(tr("Verlauf verschwindet beim Abmelden oder Neustart, auch Angeheftetes")
+                                  if self.storage.get_selected() == 1 else
+                                  tr("Verlauf bleibt nach einem Neustart erhalten, unverschlüsselt"))
+
+    def _storage_changed(self, row, *_):
+        memory = row.get_selected() == 1
+        if memory == ((self.store.settings.get("clipboard") or {}).get("storage") == "memory"):
+            return   # Auswahl nach „Abbrechen“ zurückgesetzt
+
+        def apply():
+            self.store.set_setting("storage", "memory" if memory else "disk", sub="clipboard")
+            self._storage_hint()
+        if not memory or not control.clipboard_stats()[0]:
+            return apply()
+        d = Adw.AlertDialog(heading=tr("Verlauf in den Arbeitsspeicher verschieben?"),
+                            body=tr("Der bisherige Verlauf wird von der Festplatte gelöscht. Beim nächsten Abmelden oder "
+                                    "Neustart ist er weg, auch die angehefteten Einträge."))
+        d.add_response("cancel", tr("Abbrechen"))
+        d.add_response("move", tr("Verschieben"))
+        d.set_response_appearance("move", Adw.ResponseAppearance.DESTRUCTIVE)
+        d.connect("response", lambda _d, r: apply() if r == "move" else row.set_selected(0))
+        d.present(self)
 
     def _update_clip_stats(self):
         n, pinned = control.clipboard_stats()

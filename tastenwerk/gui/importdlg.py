@@ -261,14 +261,15 @@ class ImportDialog(Adw.Dialog):
         if new:
             g = Adw.PreferencesGroup(title=tr("Neu ({n})").format(n=len(new)),
                                      description=tr("Vorschläge sind voreingestellt. „Ausgeschaltet“ übernimmt die Regel, "
-                                                 "damit du sie später in Ruhe fertig machen kannst."))
+                                                 "damit du sie später in Ruhe fertig machen kannst. Regeln mit Befehlen oder "
+                                                 "Links aus dem Preset bleiben ausgeschaltet, bis du sie geprüft hast."))
             allbtn = Gtk.Button(label=tr("Alle übernehmen"), css_classes=["flat"], valign=Gtk.Align.CENTER)
             g.set_header_suffix(allbtn)
             dds = []
             for p in sorted(new, key=lambda p: ("jdn".index(p["default"]), p["candidate"].app_name)):
                 dd = self._row(g, p, CHOICES)
                 dds.append(dd)
-            allbtn.connect("clicked", lambda *_: [d.set_selected(0) for d in dds])
+            allbtn.connect("clicked", lambda *_: [d.set_selected(0) for d in dds if not d.has_command])
             page.add(g)
         if changed:
             g = Adw.PreferencesGroup(title=tr("In BetterTouchTool geändert ({n})").format(n=len(changed)),
@@ -309,18 +310,20 @@ class ImportDialog(Adw.Dialog):
         c, rule = p["candidate"], p["rule"]
         linux = trigger_text(rule)
         where = tr("überall") if not rule.get("apps") else ", ".join(AppCatalog.get().name(a) for a in rule["apps"])
-        acts = "; ".join(describe_action(a) for a in rule["do"][:2])
+        # Alles zeigen, was die Regel tut – Befehle ungekürzt, damit nichts versteckt bleibt
+        commands = bool(btt.foreign_commands(rule["do"]))
+        acts = ("\n" if commands else "; ").join(describe_action(a, full=True) for a in rule["do"])
         sub = f"{c.mac_trigger}  →  {linux}  ·  {where}"
-        if not rule["name"].startswith(acts[:30]):
+        if commands or rule["name"] != acts:
             sub += f"\n{acts}"
         notes = [n for n in p["notes"] if n]
         if changed:
             old = p.get("old") or {}
             sub += tr("\nbisher: {trigger} → ").format(trigger=trigger_text(old)) + \
-                   "; ".join(describe_action(a) for a in old.get("do") or [])
+                   "; ".join(describe_action(a, full=True) for a in old.get("do") or [])
         if notes:
             sub += "\n⚠ " + "\n⚠ ".join(notes[:3])
-        row = Adw.ActionRow(title=esc(rule["name"]), subtitle=esc(sub), subtitle_lines=6)
+        row = Adw.ActionRow(title=esc(rule["name"]), subtitle=esc(sub), subtitle_lines=0 if commands or changed else 8)
         row.add_prefix(Gtk.Label(label=STATUS_ICON[c.status], valign=Gtk.Align.START, margin_top=12))
         if rule.get("hotkey"):
             row.add_suffix(keycaps(rule["hotkey"]))
@@ -328,6 +331,7 @@ class ImportDialog(Adw.Dialog):
             row.add_suffix(gesture_pill(rule["gesture"]))
         dd = Gtk.DropDown.new_from_strings([x[1] for x in choices])
         dd.set_valign(Gtk.Align.CENTER)
+        dd.has_command = commands
         keys = [x[0] for x in choices]
         dd.set_selected(keys.index(p["default"]) if p["default"] in keys else len(keys) - 1)
         dd.connect("notify::selected", lambda *_: self._update_summary())
@@ -367,7 +371,7 @@ class ImportDialog(Adw.Dialog):
             notes = [n for n in p["notes"] if n]
             if p["kind"] == "changed":
                 if k == "j":
-                    rule["enabled"] = (p.get("old") or {}).get("enabled", True)
+                    rule = w.updated_rule(p.get("old") or {}, rule)
                     f, idx = p["prev"]
                     w.updated.append((f, idx, rule))
                 continue

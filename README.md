@@ -148,8 +148,12 @@ zum Beispiel auf **Super+Shift+V** (so ist es in der Beispiel-Konfiguration eing
 - **Passwörter bleiben draußen:** Kopien aus Passwort-Managern (Bitwarden, KeePassXC …) und als
   Passwort markierte Inhalte werden nie gespeichert. Auf Wunsch leert Tastenwerk die Zwischenablage
   nach einer einstellbaren Zeit.
-- **Nur lokal:** Der Verlauf liegt in `~/.local/share/tastenwerk/clipboard/` und ist nur für dich
-  lesbar. Aufbewahrung: 1 Stunde bis 1 Jahr oder unbegrenzt.
+- **Nur lokal:** Der Verlauf liegt unverschlüsselt in `~/.local/share/tastenwerk/clipboard/` und ist
+  nur für dich lesbar. Aufbewahrung: 1 Stunde bis 1 Jahr oder unbegrenzt.
+- **Auf Wunsch nur im Arbeitsspeicher:** Unter **Einstellungen → Zwischenablage → Speicherort** (oder
+  `storage: memory`) landet der Verlauf nicht mehr auf der Festplatte. Beim Abmelden oder Neustart ist
+  er dann weg, auch Angeheftetes. Wird der
+  Speicher knapp, kann Linux ihn wie alles andere auslagern (Swap).
 - **Im Terminal** wird automatisch mit Strg+Shift+V eingefügt.
 
 <p align="center">
@@ -194,8 +198,11 @@ Danach steht Tastenwerk in neuen Claude-Code-Sitzungen bereit (`/mcp` zeigt den 
 geht mit `tastenwerk mcp --uninstall`.
 
 Bewusst **nicht** freigegeben: der Zwischenablage-Verlauf (er kann Passwörter enthalten), Fenstertitel
-und das Auslösen von Aktionen oder Tastendrücken. Claude ändert nur die Konfiguration, und Claude Code
-fragt vor jeder Änderung nach.
+und das Auslösen von Aktionen oder Tastendrücken. Regeln, über die sich Befehle ausführen lassen (`run`,
+`open`, mehrzeiliger Text, Text plus Tasten …), speichert der Server nur **ausgeschaltet**; einschalten
+kannst nur du in der Oberfläche. Ob Claude Code vor Änderungen nachfragt, hängt von deinen Freigaben dort ab.
+
+Ganz abschalten: **Einstellungen → Claude → Claude darf Regeln lesen und ändern** (oder `mcp: false`).
 
 ## Umstieg von BetterTouchTool
 
@@ -213,6 +220,9 @@ Bildschirmfotos und ChatGPT-Umformungen (werden zu Claude).
 
 Ein **erneuter Import** mit neueren Presets überspringt Unverändertes und bietet geänderte Regeln
 zum Aktualisieren an. Deine eigene `config.yaml` bleibt dabei unangetastet.
+
+Regeln mit Befehlen oder Links aus einem Preset werden ungekürzt angezeigt und nur **ausgeschaltet**
+übernommen. Schau sie dir an, bevor du sie einschaltest, besonders bei Presets von anderen.
 
 ## Maus- und Sondertasten
 
@@ -299,7 +309,11 @@ neue Texte in alle Sprachdateien ein. Beiträge gern als Pull Request.
 - **Belegte Kürzel:** Hat GNOME ein Kürzel schon belegt (z. B. Super+E), kann Tastenwerk es nicht
   nutzen. Die Oberfläche und `tastenwerk check` zeigen solche Fälle an.
 - **Tastenfolgen** lösen aus, sobald sie getippt sind. Mausklick, Pfeiltasten oder
-  Strg-Kombinationen setzen den Tippspeicher zurück. Getippte Zeichen werden nie protokolliert.
+  Strg-Kombinationen setzen den Tippspeicher zurück. Um sie zu erkennen, liest Tastenwerk alle
+  Tastendrücke mit. Höchstens die letzten 64 Zeichen bleiben dabei im Arbeitsspeicher, protokolliert
+  wird nichts davon.
+- **`{clipboard}` in Befehlen:** Der Inhalt wird als Variable übergeben und kann keine Befehle
+  einschleusen. Ausnahme sind Befehle, die ihren Text selbst noch einmal auswerten (`eval`, `sh -c`).
 
 <details>
 <summary><b>Für Entwickler: Aufbau</b></summary>

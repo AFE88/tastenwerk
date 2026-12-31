@@ -24,6 +24,7 @@ import yaml
 
 from .. import config as cfgmod
 from ..actions import describe_action
+from ..i18n import tr
 from ..keys import Combo, KeyError_
 from . import btt
 
@@ -448,6 +449,8 @@ class Wizard:
         default = "j"
         if c.status == "manual":
             default = "d"
+        if COMMAND_NOTE in notes and default == "j":
+            default = "d"   # Befehle aus fremden Presets erst nach Prüfung einschalten
         if hard or not c.btt_enabled:
             default = "n"
         if any("ohne Zusatztaste" in n for n in confl) and default == "j":
@@ -455,6 +458,19 @@ class Wizard:
         if any("von GNOME belegt" in n for n in confl):
             default = "k"
         return default
+
+    @staticmethod
+    def updated_rule(old: dict, rule: dict) -> dict:
+        """Aktualisierte Regel: an/aus bleibt wie bisher – außer das Preset bringt andere Befehle mit."""
+        rule = dict(rule)
+        rule["enabled"] = old.get("enabled", True)
+        cmds = btt.foreign_commands(rule["do"])
+        before = old.get("do") or []
+        before = before if isinstance(before, list) else [before]
+        if cmds and cmds != btt.foreign_commands([a for a in before if isinstance(a, dict)]):
+            rule["enabled"] = False
+            rule["notes"] = [COMMAND_NOTE]
+        return rule
 
     def plan(self) -> list[dict]:
         """Alle Kandidaten mit Vorschlag – ohne Rückfragen (für die Oberfläche).
@@ -488,10 +504,11 @@ class Wizard:
                 item["prev"] = (f, idx)
                 item["old"] = old
                 item["default"] = "n" if same else "j"
+                item["notes"] = notes + command_notes(rule)
                 out.append(item)
                 continue
             confl, hard = self.conflicts(rule, accepted)
-            item["notes"] = notes + confl + ([hard] if hard else [])
+            item["notes"] = command_notes(rule) + notes + confl + ([hard] if hard else [])
             d = self.default_choice(c, item["notes"], confl, hard)
             item["default"] = "d" if d == "k" else d
             item["kind"] = "new"
@@ -547,7 +564,7 @@ class Wizard:
         print(f"  Mac:    {c.mac_trigger}  {dim('in ' + c.app_name)}")
         print(f"  Linux:  {cyan(trig)}  {dim('in ' + where)}")
         for a in rule["do"]:
-            print(f"  tut:    {describe_action(a)}")
+            print(f"  tut:    {describe_action(a, full=True)}")
         for nt in notes:
             print(yellow(f"  ⚠ {nt}"))
 
@@ -579,19 +596,20 @@ class Wizard:
                 if same:
                     self.unchanged += 1
                     continue
+                notes += command_notes(rule)
                 self.show(i, len(todo), c, rule, notes + ["Wurde früher schon importiert und hat sich geändert"])
-                print(dim(f"  bisher: {trigger_text(old)} → " + "; ".join(describe_action(a) for a in old.get('do') or [])))
+                print(dim(f"  bisher: {trigger_text(old)} → " + "; ".join(describe_action(a, full=True) for a in old.get('do') or [])))
                 ans = "e" if accept_rest else self.q.ask("Aktualisieren?", {"e": "ersetzen", "b": "bisherige behalten", "q": "abbrechen"}, "e")
                 if ans == "q":
                     raise Abort()
                 if ans == "e":
-                    rule["enabled"] = old.get("enabled", True)
+                    rule = self.updated_rule(old, rule)
                     self.updated.append((f, idx, rule))
                 continue
 
 
             confl, hard = self.conflicts(rule, self.accepted)
-            notes += confl
+            notes = command_notes(rule) + notes + confl
             if hard:
                 notes.append(hard)
             default = self.default_choice(c, notes, confl, hard)
@@ -711,7 +729,7 @@ class Wizard:
             t = trigger_text(r)
             apps = f" (nur {', '.join(r['apps'])})" if r.get("apps") else ""
             notes = "".join(f"\n  - ⚠ {n}" for n in r.get("notes") or [])
-            return f"- **{t}**{apps} – {r['name']}: " + "; ".join(describe_action(a) for a in r["do"]) + notes
+            return f"- **{t}**{apps} – {r['name']}: " + "; ".join(describe_action(a, full=True) for a in r["do"]) + notes
 
         on = [r for r in self.accepted if r.get("enabled", True)]
         off = [r for r in self.accepted if r.get("enabled") is False]
@@ -744,6 +762,13 @@ class Wizard:
             print(yellow("Abgebrochen – es wurde nichts gespeichert."))
             return 1
         return 0
+
+
+COMMAND_NOTE = tr("Führt einen Befehl aus oder öffnet ein Ziel aus dem Preset – vor dem Einschalten prüfen")
+
+
+def command_notes(rule: dict) -> list[str]:
+    return [COMMAND_NOTE] if btt.foreign_commands(rule["do"]) else []
 
 
 def ensure_config(path: Path):

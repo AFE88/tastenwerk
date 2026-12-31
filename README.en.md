@@ -144,8 +144,11 @@ You choose the shortcut yourself: a rule with the action “Clipboard history”
   second-to-last copy. With every press it switches between the last two copies.
 - **Passwords stay out:** copies from password managers (Bitwarden, KeePassXC …) and content marked as a
   password are never saved. If you like, Tastenwerk clears the clipboard after a time you choose.
-- **Local only:** the history lives in `~/.local/share/tastenwerk/clipboard/` and is readable only by
-  you. Keep entries for 1 hour up to 1 year, or forever.
+- **Local only:** the history lives unencrypted in `~/.local/share/tastenwerk/clipboard/` and is readable
+  only by you. Keep entries for 1 hour up to 1 year, or forever.
+- **Memory only, if you like:** with **Preferences → Clipboard → Storage** (or `storage: memory`) the
+  history no longer touches the disk. It is gone when you log out or restart, including pinned entries.
+  When memory runs low, Linux may swap it out like anything else.
 - **In terminals** it pastes with Ctrl+Shift+V automatically.
 
 <p align="center">
@@ -190,8 +193,11 @@ Afterwards Tastenwerk is available in new Claude Code sessions (`/mcp` shows the
 with `tastenwerk mcp --uninstall`.
 
 Deliberately **not** exposed: the clipboard history (it can contain passwords), window titles, and
-triggering actions or key presses. Claude only changes the configuration, and Claude Code asks
-before every change.
+triggering actions or key presses. Rules that can run commands (`run`, `open`, multi-line text, text plus
+keys …) are only saved **switched off**; only you can switch them on, in the window. Whether Claude Code
+asks before a change depends on your permissions there.
+
+To turn it off completely: **Preferences → Claude → Claude may read and change rules** (or `mcp: false`).
 
 ## Coming from BetterTouchTool
 
@@ -209,6 +215,9 @@ rewrites (these become Claude).
 
 Importing **again** with newer presets skips anything unchanged and offers changed rules for updating.
 Your own `config.yaml` stays untouched. (The import assistant's notes are currently in German.)
+
+Rules with commands or links from a preset are shown in full and imported **switched off**. Look at them
+before you switch them on, especially with presets from other people.
 
 ## Mouse and special keys
 
@@ -294,7 +303,10 @@ language files. Contributions are welcome as pull requests.
 - **Taken shortcuts:** if GNOME already uses a shortcut (e.g. Super+E), Tastenwerk can't use it. The
   window and `tastenwerk check` show such cases.
 - **Abbreviations** trigger as soon as they are typed. A mouse click, arrow keys or Ctrl combinations
-  reset the typing buffer. Typed characters are never logged.
+  reset the typing buffer. To recognise them, Tastenwerk reads all key presses. At most the last
+  64 characters stay in memory, and none of it is logged.
+- **`{clipboard}` in commands:** the content is passed as a variable and cannot inject commands. The
+  exception is commands that evaluate their text again (`eval`, `sh -c`).
 
 ## License
 

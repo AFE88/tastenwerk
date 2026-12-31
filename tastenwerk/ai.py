@@ -41,7 +41,8 @@ def transform(text: str, instruction: str, settings: dict) -> str:
     exe = find_claude(ai.get("command", "claude"))
     if not exe:
         raise RuntimeError("Claude-CLI nicht gefunden. Installieren mit: curl -fsSL https://claude.ai/install.sh | bash")
-    cmd = [exe, "-p", "--output-format", "text"]
+    # Ohne Werkzeuge und MCP-Server: Der markierte Text ist fremder Inhalt und darf nichts auslösen können
+    cmd = [exe, "-p", "--output-format", "text", "--tools", "", "--strict-mcp-config"]
     if ai.get("model"):
         cmd += ["--model", str(ai["model"])]
     prompt = PROMPT_TEMPLATE.format(instruction=instruction.strip(), text=text)

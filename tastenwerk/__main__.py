@@ -13,11 +13,9 @@ from pathlib import Path
 
 from . import APP_NAME, __version__
 from . import config as cfgmod
+from .control import LOCK, running_pid
 
 PROJECT = Path(__file__).resolve().parent.parent
-RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
-LOCK = RUNTIME / "tastenwerk.lock"
-AUTOSTART = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "autostart" / "tastenwerk.desktop"
 
 
 def _x11_check():
@@ -25,15 +23,6 @@ def _x11_check():
         print("⚠ Wayland-Sitzung erkannt. Tastenwerk braucht X11 (beim Anmelden „Zorin Desktop auf Xorg“ wählen).")
     if not os.environ.get("DISPLAY"):
         sys.exit("Kein DISPLAY – Tastenwerk muss in der grafischen Sitzung laufen.")
-
-
-def running_pid() -> int | None:
-    try:
-        pid = int(LOCK.read_text().strip())
-        os.kill(pid, 0)
-        return pid
-    except (FileNotFoundError, ValueError, ProcessLookupError, PermissionError):
-        return None
 
 
 def cmd_run(args):

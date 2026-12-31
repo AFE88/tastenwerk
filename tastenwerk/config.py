@@ -23,6 +23,7 @@ IMPORT_DIR = CONFIG_DIR / "imported"
 DEFAULT_SETTINGS = {
     "notify": True,
     "tray": True,                   # Symbol in der oberen Leiste
+    "mcp": True,                    # Claude darf Regeln über den MCP-Server lesen und ändern
     "language": "auto",             # auto (System) | de | en
     "abbreviation_case_sensitive": False,
     "type_delay_ms": 6,

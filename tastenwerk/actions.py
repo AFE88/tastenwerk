@@ -87,6 +87,38 @@ def expand(text: str, clipboard_getter=None) -> str:
     return _PLACEHOLDER.sub(repl, text).replace("\x01", "{").replace("\x02", "}")
 
 
+_CLIP_MARK = "\x00CLIP\x00"
+
+
+def shell_command(cmd: str) -> tuple[str, bool]:
+    """Platzhalter in einem Shell-Befehl ersetzen -> (Befehl, braucht Zwischenablage).
+
+    Der Inhalt der Zwischenablage kommt nie in den Befehlstext, sonst könnte kopierter Text Befehle
+    einschleusen. Eingesetzt wird nur die Variable TW_CLIPBOARD, passend zu den Anführungszeichen
+    an dieser Stelle. (Befehle, die ihren Text selbst noch einmal auswerten – eval, sh -c –, bleiben riskant.)
+    """
+    text = expand(cmd, lambda: _CLIP_MARK)
+    out, quote, i, used = [], "", 0, False
+    while i < len(text):
+        if text.startswith(_CLIP_MARK, i):
+            used = True
+            out.append({"": '"${TW_CLIPBOARD}"', '"': "${TW_CLIPBOARD}", "'": "'\"${TW_CLIPBOARD}\"'"}[quote])
+            i += len(_CLIP_MARK)
+            continue
+        ch = text[i]
+        if ch == "\\" and quote != "'" and not text.startswith(_CLIP_MARK, i + 1):
+            out.append(text[i:i + 2])
+            i += 2
+            continue
+        if ch == quote:
+            quote = ""
+        elif not quote and ch in "'\"":
+            quote = ch
+        out.append(ch)
+        i += 1
+    return "".join(out), used
+
+
 class Executor:
     def __init__(self, config: Config, injection: Injection, clipboard, passthrough=None):
         self.injection = injection
@@ -363,13 +395,16 @@ class Executor:
             self.on_clipboard(cmd, prev.id if prev is not None else None)
 
     def run_command(self, cmd: str, a: dict):
-        cmd = expand(cmd, self.clipboard.get_text)
+        cmd, needs_clip = shell_command(cmd)
+        env = None
+        if needs_clip:
+            env = dict(os.environ, TW_CLIPBOARD=(self.clipboard.get_text() or "").replace("\0", ""))
         output = a.get("output")  # None | type | paste | notify
         if not output:
-            subprocess.Popen(cmd, shell=True, start_new_session=True,
+            subprocess.Popen(cmd, shell=True, env=env, start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             return
-        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=a.get("timeout", 30))
+        res = subprocess.run(cmd, shell=True, env=env, capture_output=True, text=True, timeout=a.get("timeout", 30))
         out = res.stdout.rstrip("\n")
         if output == "notify":
             notify("Tastenwerk", out or res.stderr.strip())
@@ -477,8 +512,18 @@ def pretty_text(text: str) -> str:
     return _PLACEHOLDER.sub(repl, text).replace("{{", "{").replace("}}", "}")
 
 
-def describe_action(a: dict) -> str:
-    """Kurzbeschreibung einer Aktion für Listen und den Import-Assistenten."""
+def visible(text: str) -> str:
+    """Unsichtbare Zeichen (Steuer- und Schreibrichtungszeichen) sichtbar machen."""
+    return "".join(c if c.isprintable() or c == "\n" else f"\\u{ord(c):04x}" for c in text)
+
+
+def describe_action(a: dict, full: bool = False) -> str:
+    """Kurzbeschreibung einer Aktion. full: Befehle und Ziele ungekürzt – zum Prüfen vor der Übernahme."""
+    if full:
+        if "run" in a:
+            return tr("Befehl {cmd}").format(cmd=visible(str(a["run"])))
+        if "open" in a:
+            return tr("Öffnen {target}").format(target=visible(str(a["open"])))
     for k, v in a.items():
         if k == "keys":
             return tr("Tasten {keys}").format(keys=pretty_keys(v))

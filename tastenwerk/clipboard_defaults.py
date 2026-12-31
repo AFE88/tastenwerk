@@ -4,6 +4,7 @@ from .i18n import tr
 
 DEFAULTS = {
     "history": True,          # Verlauf mitschreiben
+    "storage": "disk",        # disk (Platte) | memory (Arbeitsspeicher, weg nach dem Abmelden)
     "max_items": 300,         # angeheftete zählen nicht mit
     "keep_days": 14,          # 0 = unbegrenzt; veraltet, keep_hours hat Vorrang
     "clear_scope": "never",   # Zwischenablage leeren: never | secrets (nur Passwort-Kopien) | all

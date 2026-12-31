@@ -383,6 +383,17 @@ def _send_shortcut(codes_str: str, keys: KeyResolver) -> tuple[dict | None, str,
     return {"keys": " ".join(keys_out)}, status, notes
 
 
+def literal(text: str) -> str:
+    """Geschweifte Klammern maskieren: In fremden Befehlen und Adressen gelten keine Tastenwerk-Platzhalter."""
+    return text.replace("{", "{{").replace("}", "}}")
+
+
+def foreign_commands(actions: list[dict]) -> list[str]:
+    """Befehle und Ziele, die aus dem Preset stammen (nicht aus unserer eigenen Programm-Tabelle)."""
+    own = set(APP_LAUNCH.values()) | {("run", "gnome-system-monitor")}
+    return [f"{k}:{a[k]}" for a in actions for k in ("run", "open") if k in a and (k, a[k]) not in own]
+
+
 def _launch(path: str) -> tuple[dict | None, str, list[str]]:
     p = unquote(path.replace("file://", "")).rstrip("/")
     base = Path(p).name.lower()
@@ -392,8 +403,8 @@ def _launch(path: str) -> tuple[dict | None, str, list[str]]:
     if p.lower().endswith(".app"):
         return None, "manual", [f"Mac-Programm „{Path(p).stem}“ – bitte Linux-Programm eintragen"]
     if p.startswith("/Users/"):
-        return {"open": p}, "manual", [f"Datei lag auf dem Mac ({Path(p).name}) – Pfad anpassen"]
-    return {"open": p}, "adapted", ["Pfad prüfen"]
+        return {"open": literal(p)}, "manual", [f"Datei lag auf dem Mac ({Path(p).name}) – Pfad anpassen"]
+    return {"open": literal(p)}, "adapted", ["Pfad prüfen"]
 
 
 def convert_action(t: dict, keys: KeyResolver) -> tuple[list[dict], str, list[str], str]:
@@ -484,10 +495,10 @@ def convert_action(t: dict, keys: KeyResolver) -> tuple[list[dict], str, list[st
     if url:
         if url.startswith("btt://"):
             return [], "manual", ["Ruft andere BTT-Aktionen auf – bitte direkt eintragen"], name
-        return [{"open": url}], "ok", [], name
+        return [{"open": literal(url)}], "ok", [], name
     script = t.get("BTTShellTaskActionScript") or t.get("BTTTerminalCommand")
     if script:
-        return [{"run": script}], "adapted", ["macOS-Befehl – bitte prüfen, ob er unter Linux läuft"], name
+        return [{"run": literal(str(script))}], "adapted", ["macOS-Befehl – bitte prüfen, ob er unter Linux läuft"], name
     if t.get("BTTInlineAppleScript") or t.get("BTTAppleScriptString") or "apple script" in lname:
         return [], "manual", ["AppleScript gibt es unter Linux nicht"], name
     return [], "manual", [f"Aktion „{name}“ hat noch keine Entsprechung"], name

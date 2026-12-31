@@ -1,16 +1,17 @@
 """Zwischenablage-Verlauf: im Dienst mitschreiben und als schnelles Fenster zum Einfügen zeigen.
 
 Alles läuft im GTK-3-Hauptthread des Dienstes. Deshalb erscheint das Fenster ohne Startverzögerung.
-Der Verlauf liegt nur auf diesem Rechner (~/.local/share/tastenwerk/clipboard, nur für dich lesbar).
+Der Verlauf liegt nur auf diesem Rechner, nur für dich lesbar: auf der Platte
+(~/.local/share/tastenwerk/clipboard) oder, mit storage: memory, im Arbeitsspeicher ($XDG_RUNTIME_DIR).
 """
 
 from __future__ import annotations
 
 import contextlib
 import hashlib
-import json
 import logging
 import os
+import shutil
 import time
 import uuid
 from datetime import datetime
@@ -25,10 +26,7 @@ from .mainthread import GLib, Gdk, Gtk  # noqa: E402
 
 log = logging.getLogger("tastenwerk")
 
-DATA_DIR = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "tastenwerk" / "clipboard"
-HISTORY_FILE = DATA_DIR / "history.json"
-IMG_DIR = DATA_DIR / "images"
-
+from . import control  # noqa: E402
 from .clipboard_defaults import DEFAULTS  # noqa: E402
 from .i18n import tr, trn  # noqa: E402
 MAX_TEXT = 500_000
@@ -79,6 +77,7 @@ class History:
         self._block = 0
         self._quiet_until = 0.0
         self._x = None
+        self.dir: Path | None = None   # Ordner des Verlaufs; None = kein Speicher verfügbar
         self._gen = 0            # zählt fremde Kopien – für das automatische Leeren
         self.load()
 
@@ -87,26 +86,57 @@ class History:
         return settings_of(self._settings())
 
     # ---------- Speichern ----------
+    def image_path(self, name: str) -> Path:
+        return (self.dir or control.CLIP_DIR) / "images" / name
+
     def load(self):
+        storage = "memory" if self.cfg.get("storage") == "memory" else "disk"
+        self.dir = control.clip_dir(storage)
+        if self.dir is None:
+            log.warning("Kein Speicherort im Arbeitsspeicher gefunden – der Verlauf gilt nur bis zum Ende des Dienstes")
+            return
         try:
-            data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
-            self.items = [i for i in data.get("items", []) if isinstance(i, dict) and i.get("kind")]
+            self.items = control.read_history(self.dir)
         except FileNotFoundError:
             self.items = []
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, AttributeError) as e:
             log.warning("Zwischenablage-Verlauf nicht lesbar (%s) – starte leer", e)
             self.items = []
+        try:
+            self._move_from(control.clip_dir("disk" if storage == "memory" else "memory"))
+        except (OSError, ValueError, AttributeError) as e:
+            log.warning("Verlauf konnte nicht vollständig umziehen: %s", e)
         self.prune(save=False)
         self._changed(save=False)
 
+    def _move_from(self, old: Path | None):
+        """Nach dem Umstellen des Speicherorts: Verlauf mitnehmen, am alten Ort löschen."""
+        if old is None or not (old / "history.json").exists():
+            return
+        known = {i.get("hash") for i in self.items}
+        items = [i for i in control.read_history(old) if i.get("hash") not in known]
+        (self.dir / "images").mkdir(parents=True, exist_ok=True, mode=0o700)
+        for folder in (self.dir, self.dir / "images"):
+            os.chmod(folder, 0o700)
+        moved = []
+        for it in items:
+            if it["kind"] == "image":
+                src = old / "images" / Path(str(it.get("file"))).name
+                if not src.exists():
+                    continue
+                dst = self.image_path(src.name)
+                shutil.copyfile(src, dst)
+                os.chmod(dst, 0o600)
+            moved.append(it)
+        self.items += moved
+        self.save()
+        # Erst löschen, wenn alles am neuen Ort liegt
+        shutil.rmtree(old)
+        log.info("Zwischenablage-Verlauf umgezogen (%d Einträge): %s", len(moved), self.dir)
+
     def save(self):
-        DATA_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
-        os.chmod(DATA_DIR, 0o700)
-        tmp = HISTORY_FILE.with_suffix(".tmp")
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump({"version": 1, "items": self.items}, f, ensure_ascii=False)
-        os.replace(tmp, HISTORY_FILE)
+        if self.dir is not None:
+            control.write_history(self.dir, self.items)
 
     def _changed(self, save=True):
         if save:
@@ -146,7 +176,7 @@ class History:
         if it.get("kind") == "image" and it.get("file"):
             if not any(o is not it and o.get("file") == it["file"] for o in self.items):
                 with contextlib.suppress(OSError):
-                    (IMG_DIR / it["file"]).unlink()
+                    self.image_path(it["file"]).unlink()
 
     # ---------- Eigene Zugriffe ausblenden ----------
     @contextlib.contextmanager
@@ -238,10 +268,13 @@ class History:
             return
         raw = pixbuf.get_pixels() if hasattr(pixbuf, "get_pixels") else b""
         h = hashlib.sha1(bytes(raw) + f"{pixbuf.get_width()}x{pixbuf.get_height()}".encode()).hexdigest()
-        IMG_DIR.mkdir(parents=True, exist_ok=True)
-        os.chmod(IMG_DIR, 0o700)
+        if self.dir is None:
+            return
+        for folder in (self.dir, self.dir / "images"):
+            folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+            os.chmod(folder, 0o700)
         fname = h[:20] + ".png"
-        path = IMG_DIR / fname
+        path = self.image_path(fname)
         if not path.exists():
             try:
                 pixbuf.savev(str(path), "png", [], [])
@@ -306,7 +339,7 @@ class History:
         if it["kind"] == "text":
             cb.set_text(it["text"], -1)
         else:
-            pb = GdkPixbuf.Pixbuf.new_from_file(str(IMG_DIR / it["file"]))
+            pb = GdkPixbuf.Pixbuf.new_from_file(str(self.image_path(it["file"])))
             cb.set_image(pb)
         cb.store()
 
@@ -443,7 +476,7 @@ class ClipPopup:
         key = it["file"]
         if key not in self._pix_cache:
             try:
-                self._pix_cache[key] = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(IMG_DIR / key), 300, 84, True)
+                self._pix_cache[key] = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(self.history.image_path(key)), 300, 84, True)
             except GLib.Error:
                 self._pix_cache[key] = None
         return self._pix_cache[key]

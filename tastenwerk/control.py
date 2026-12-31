@@ -5,13 +5,39 @@ from __future__ import annotations
 import json
 import os
 import signal
+import stat
 import subprocess
 import time
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
 LAUNCHER = PROJECT / "bin" / "tastenwerk"
-RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
+
+
+def _private_dir(path: Path) -> Path:
+    """Ordner nur für diesen Benutzer anlegen; einen fremden oder offenen nicht verwenden."""
+    try:
+        path.mkdir(mode=0o700)
+    except FileExistsError:
+        pass
+    st = os.lstat(path)
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o077:
+        raise RuntimeError(f"{path} gehört nicht dir allein – Tastenwerk benutzt den Ordner nicht. "
+                           "Bitte entfernen oder XDG_RUNTIME_DIR setzen.")
+    return path
+
+
+def _runtime_dir() -> Path:
+    env = os.environ.get("XDG_RUNTIME_DIR")
+    if env:
+        return Path(env)
+    run = Path(f"/run/user/{os.getuid()}")
+    if run.is_dir() and run.stat().st_uid == os.getuid():
+        return run
+    return _private_dir(Path(f"/tmp/tastenwerk-{os.getuid()}"))
+
+
+RUNTIME = _runtime_dir()
 LOCK = RUNTIME / "tastenwerk.lock"
 SOCKET = RUNTIME / "tastenwerk.sock"
 XDG_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
@@ -21,7 +47,6 @@ PAUSED_FILE = LOG_DIR / "paused"   # vorhanden = über das Tray pausiert
 LOG_FILE = LOG_DIR / "tastenwerk.log"
 APP_ID = "de.tastenwerk.Tastenwerk"
 CLIP_DIR = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "tastenwerk" / "clipboard"
-CLIP_FILE = CLIP_DIR / "history.json"
 DESKTOP_FILE = Path.home() / ".local" / "share" / "applications" / f"{APP_ID}.desktop"
 ICON_SRC = PROJECT / "data" / "tastenwerk.svg"
 ICON_DST = Path.home() / ".local" / "share" / "icons" / "hicolor" / "scalable" / "apps" / f"{APP_ID}.svg"
@@ -153,35 +178,84 @@ def claude_status(command: str = "claude") -> dict:
             "method": data.get("authMethod", ""), "email": data.get("email") or data.get("account", "")}
 
 
+def _in_ram(path: Path) -> bool:
+    """Liegt der Ordner auf einem Dateisystem im Arbeitsspeicher?"""
+    path, best, kind = path.resolve(), "", ""
+    try:
+        for line in Path("/proc/self/mounts").read_text().splitlines():
+            _dev, mount, fs = line.split()[:3]
+            mount = mount.replace("\\040", " ")
+            if path.is_relative_to(mount) and len(mount) >= len(best):
+                best, kind = mount, fs
+    except (OSError, ValueError):
+        return False
+    return kind in ("tmpfs", "ramfs")
+
+
+def clip_memory_dir() -> Path | None:
+    """Ordner für den Verlauf im Arbeitsspeicher (verschwindet beim Abmelden bzw. Neustart)."""
+    if _in_ram(RUNTIME):
+        return RUNTIME / "tastenwerk-clipboard"
+    shm = Path("/dev/shm")
+    if shm.is_dir() and _in_ram(shm):
+        try:
+            return _private_dir(shm / f"tastenwerk-{os.getuid()}") / "clipboard"
+        except (OSError, RuntimeError):
+            pass
+    return None
+
+
+def clip_dir(storage: str) -> Path | None:
+    return clip_memory_dir() if storage == "memory" else CLIP_DIR
+
+
+def write_history(folder: Path, items: list[dict]):
+    """Verlauf in einen nur für den Nutzer lesbaren Ordner schreiben."""
+    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+    os.chmod(folder, 0o700)
+    tmp = folder / "history.tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump({"version": 1, "items": items}, f, ensure_ascii=False)
+    os.replace(tmp, folder / "history.json")
+
+
+def read_history(folder: Path) -> list[dict]:
+    data = json.loads((folder / "history.json").read_text(encoding="utf-8"))
+    return [i for i in data.get("items", []) if isinstance(i, dict) and i.get("kind")]
+
+
+def _histories():
+    """Vorhandene Verläufe – kurz nach dem Umstellen des Speicherorts kann es noch der alte sein."""
+    for folder in (CLIP_DIR, clip_memory_dir()):
+        if folder is None:
+            continue
+        try:
+            yield folder, read_history(folder)
+        except (OSError, ValueError, AttributeError):
+            continue
+
+
 def clipboard_stats() -> tuple[int, int]:
     """(Einträge, davon angeheftet) im Zwischenablage-Verlauf."""
-    try:
-        items = json.loads(CLIP_FILE.read_text(encoding="utf-8")).get("items", [])
-    except (OSError, ValueError):
-        return 0, 0
+    items = [i for _, lst in _histories() for i in lst]
     return len(items), sum(1 for i in items if i.get("pinned"))
 
 
 def clipboard_clear(keep_pinned: bool = True) -> int:
     """Verlauf leeren (ohne GTK 3 – auch aus der Oberfläche nutzbar). Gibt die Zahl gelöschter Einträge zurück."""
-    try:
-        data = json.loads(CLIP_FILE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return 0
-    items = data.get("items", [])
-    keep = [i for i in items if keep_pinned and i.get("pinned")]
-    files = {i.get("file") for i in keep if i.get("file")}
-    for i in items:
-        if i not in keep and i.get("file") and i["file"] not in files:
-            try:
-                (CLIP_DIR / "images" / i["file"]).unlink()
-            except OSError:
-                pass
-    data["items"] = keep
-    tmp = CLIP_FILE.with_suffix(".tmp")
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False)
-    os.replace(tmp, CLIP_FILE)
-    reload()   # laufender Dienst liest den Verlauf neu
-    return len(items) - len(keep)
+    removed = 0
+    for folder, items in list(_histories()):
+        keep = [i for i in items if keep_pinned and i.get("pinned")]
+        files = {i.get("file") for i in keep if i.get("file")}
+        write_history(folder, keep)
+        for i in items:
+            if i not in keep and i.get("file") and i["file"] not in files:
+                try:
+                    (folder / "images" / i["file"]).unlink()
+                except OSError:
+                    pass
+        removed += len(items) - len(keep)
+    if removed:
+        reload()   # laufender Dienst liest den Verlauf neu
+    return removed

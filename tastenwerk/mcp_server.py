@@ -3,7 +3,9 @@
 Start:  tastenwerk mcp   (spricht JSON-RPC 2.0 über stdin/stdout, ohne Zusatzpakete)
 
 Bewusst NICHT enthalten: Zwischenablage-Verlauf (enthält Passwörter), Fenstertitel,
-Tasten senden oder Aktionen auslösen. Der Server ändert nur die Konfiguration.
+Tasten senden oder Aktionen auslösen. Der Server ändert nur die Konfiguration. Regeln, über die sich
+Befehle ausführen lassen, speichert er nur ausgeschaltet – einschalten kann sie nur der Nutzer.
+Abschalten lässt sich der Server mit der Einstellung mcp: false (Einstellungen → Claude).
 """
 
 from __future__ import annotations
@@ -24,7 +26,12 @@ similar to BetterTouchTool. Rules live in ~/.config/tastenwerk/config.yaml.
 Workflow: call rule_reference once for the syntax, list_rules to see what exists, check_trigger before
 picking a new hotkey, list_apps for real program names (don't guess them), then add_rule / update_rule. Changes are applied immediately (the running service
 reloads). Rule ids are positions and can shift after add/delete - always use ids from the latest list_rules.
-Ask the user before deleting rules or overwriting an existing shortcut."""
+Ask the user before deleting rules or overwriting an existing shortcut.
+Rules that can run commands (run, open, unknown programs in app, multi-line text, text plus key presses) are
+always saved switched off. Only the user can switch them on, in the Tastenwerk window - tell them so."""
+
+SWITCHED_OFF = ("The user has switched off MCP access in Tastenwerk (Preferences > Claude). "
+                "Do not work around this by editing the configuration file.")
 
 _RULE_SCHEMA = {
     "type": "object",
@@ -85,7 +92,8 @@ TOOLS = [
     {
         "name": "add_rule",
         "title": "Add rule",
-        "description": "Validate and save a new rule, then reload the running service.",
+        "description": "Validate and save a new rule, then reload the running service. Rules that can run "
+                       "commands are saved switched off; the user has to enable them.",
         "inputSchema": {"type": "object", "properties": {"rule": _RULE_SCHEMA}, "required": ["rule"]},
         "annotations": {"readOnlyHint": False, "destructiveHint": False},
     },
@@ -102,7 +110,8 @@ TOOLS = [
     {
         "name": "set_rule_enabled",
         "title": "Switch rule on/off",
-        "description": "Switch a rule on or off without deleting it.",
+        "description": "Switch a rule on or off without deleting it. Rules that can run commands can only be "
+                       "switched on by the user.",
         "inputSchema": {"type": "object", "properties": {
             "id": {"type": "integer"}, "expected_name": {"type": "string"}, "enabled": {"type": "boolean"},
         }, "required": ["id", "expected_name", "enabled"]},
@@ -291,6 +300,57 @@ def _reference() -> str:
     )
 
 
+def _allowed() -> bool:
+    """Schalter „mcp“ – bei jedem Aufruf frisch gelesen, damit er sofort wirkt. Im Zweifel: aus."""
+    if not cfgmod.CONFIG_FILE.exists():
+        return True
+    try:
+        return cfgmod.load(cfgmod.CONFIG_FILE).settings.get("mcp", True) is True
+    except cfgmod.ConfigError:
+        pass
+    try:   # einzelne Regel fehlerhaft – der Schalter ist trotzdem lesbar
+        return (cfgmod._load_yaml(cfgmod.CONFIG_FILE).get("settings") or {}).get("mcp", True) is True
+    except (cfgmod.ConfigError, OSError, AttributeError):
+        return False
+
+
+def _risk(rule: dict) -> str | None:
+    """Warum die Regel Befehle ausführen könnte (None = harmlos). Auch auf dem Umweg über ein Terminal."""
+    from .keys import parse_sequence
+    actions = [cfgmod.normalize_action(a, "") for a in cfgmod._as_list(rule.get("do", rule.get("actions")))]
+    text = any(k in a for a in actions for k in ("type", "paste", "ai", "clipboard"))
+    combos = [c for a in actions if "keys" in a for c in parse_sequence(str(a["keys"]))]
+    for a in actions:
+        if "run" in a or "open" in a:
+            return "it runs a command or opens a target"
+        if "app" in a:
+            from .apps import Catalog
+            if Catalog.get().lookup(str(a["app"])) is None:
+                return f"{a['app']!r} is not an installed program"
+        if any(c in str(a.get(k, "")) for k in ("type", "paste") for c in "\n\r"):
+            return "multi-line text could run commands in a terminal"
+    if text and combos:
+        return "text combined with key presses could run commands in a terminal"
+    if len(combos) > 1 and any(str(c).lower() in _ENTER for c in combos):
+        return "a key sequence with Enter could run commands in a terminal"
+    return None
+
+
+_ENTER = {"return", "kp_enter", "linefeed", "ctrl+m", "ctrl+j"}
+
+
+def _guard(rule: dict, old: dict | None = None) -> tuple[dict, list[str]]:
+    """Riskante Regeln nur ausgeschaltet speichern, außer an einer eingeschalteten ändert sich nichts Wesentliches."""
+    why = _risk(rule)
+    if not why or rule.get("enabled", True) is False:
+        return rule, []
+    keep = ("hotkey", "abbreviation", "abbr", "gesture", "do", "actions", "apps", "app", "not_apps")
+    if old and old.get("enabled", True) and all(old.get(k) == rule.get(k) for k in keep):
+        return rule, []
+    return {**rule, "enabled": False}, [f"Saved SWITCHED OFF because {why}. Ask the user to check the rule and "
+                                        "switch it on in the Tastenwerk window."]
+
+
 # ---------------------------------------------------------------- Werkzeuge
 
 def tool_rule_reference(args):
@@ -335,7 +395,7 @@ def tool_validate_rule(args):
     store = _store()
     rule = _rule_arg(args)
     _validate(store, rule)
-    return {"valid": True, "conflicts": _conflicts(store, rule)}
+    return {"valid": True, "conflicts": _conflicts(store, rule), "will_be_saved_switched_off": bool(_risk(rule))}
 
 
 def tool_add_rule(args):
@@ -343,6 +403,8 @@ def tool_add_rule(args):
     rule = _rule_arg(args)
     _validate(store, rule)
     warn = _conflicts(store, rule)
+    rule, off = _guard(rule)
+    warn = off + warn
     store.add(rule)
     return {"id": len(store.items), "result": _reload(), "warnings": warn}
 
@@ -353,6 +415,8 @@ def tool_update_rule(args):
     rule = _rule_arg(args)
     _validate(store, rule)
     warn = _conflicts(store, rule, exclude=it)
+    rule, off = _guard(rule, it.data)
+    warn = off + warn
     store.update(it, rule)
     return {"id": int(args["id"]), "result": _reload(), "warnings": warn}
 
@@ -361,6 +425,8 @@ def tool_set_rule_enabled(args):
     store = _store()
     it = _item(store, args.get("id"), args.get("expected_name"))
     on = bool(args.get("enabled"))
+    if on and not it.enabled and (why := _risk(it.data)):
+        raise ToolError(f"Not switched on: {why}. Only the user can enable this rule, in the Tastenwerk window.")
     warn = _conflicts(store, it.data, exclude=it) if on else []
     store.set_enabled(it, on)
     return {"id": int(args["id"]), "enabled": on, "result": _reload(), "warnings": warn}
@@ -440,18 +506,20 @@ def handle(msg: dict) -> dict | None:
             "protocolVersion": want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
             "capabilities": {"tools": {"listChanged": False}},
             "serverInfo": {"name": "tastenwerk", "title": "Tastenwerk", "version": __version__},
-            "instructions": INSTRUCTIONS,
+            "instructions": INSTRUCTIONS if _allowed() else SWITCHED_OFF,
         })
     if method == "ping":
         return ok({})
     if method == "tools/list":
-        return ok({"tools": TOOLS})
+        return ok({"tools": TOOLS if _allowed() else []})
     if method == "tools/call":
         name = params.get("name")
         fn = HANDLERS.get(name)
         if not fn:
             return err(-32602, f"Unknown tool: {name}")
         try:
+            if not _allowed():
+                raise ToolError(SWITCHED_OFF)
             return ok(_content(fn(params.get("arguments") or {})))
         except ToolError as e:
             return ok({"content": [{"type": "text", "text": str(e)}], "isError": True})

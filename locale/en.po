@@ -4,413 +4,413 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: en\n"
 
-#: tastenwerk/actions.py:408
+#: tastenwerk/actions.py:443
 msgid "linke Hälfte"
 msgstr "left half"
 
-#: tastenwerk/actions.py:408
+#: tastenwerk/actions.py:443
 msgid "rechte Hälfte"
 msgstr "right half"
 
-#: tastenwerk/actions.py:408
+#: tastenwerk/actions.py:443
 msgid "obere Hälfte"
 msgstr "top half"
 
-#: tastenwerk/actions.py:409
+#: tastenwerk/actions.py:444
 msgid "untere Hälfte"
 msgstr "bottom half"
 
-#: tastenwerk/actions.py:409
+#: tastenwerk/actions.py:444
 msgid "linkes Drittel"
 msgstr "left third"
 
-#: tastenwerk/actions.py:409
+#: tastenwerk/actions.py:444
 msgid "mittleres Drittel"
 msgstr "center third"
 
-#: tastenwerk/actions.py:410
+#: tastenwerk/actions.py:445
 msgid "rechtes Drittel"
 msgstr "right third"
 
-#: tastenwerk/actions.py:410
+#: tastenwerk/actions.py:445
 msgid "linke zwei Drittel"
 msgstr "left two thirds"
 
-#: tastenwerk/actions.py:411
+#: tastenwerk/actions.py:446
 msgid "rechte zwei Drittel"
 msgstr "right two thirds"
 
-#: tastenwerk/actions.py:413
+#: tastenwerk/actions.py:448
 msgid "Maximierung aufheben"
 msgstr "unmaximize"
 
-#: tastenwerk/actions.py:413
+#: tastenwerk/actions.py:448
 msgid "maximieren an/aus"
 msgstr "toggle maximize"
 
-#: tastenwerk/actions.py:414
+#: tastenwerk/actions.py:449
 msgid "Fenster unter Maus minimieren"
 msgstr "minimize window under mouse"
 
-#: tastenwerk/actions.py:415
+#: tastenwerk/actions.py:450
 msgid "Vollbild an/aus"
 msgstr "toggle fullscreen"
 
-#: tastenwerk/actions.py:415
+#: tastenwerk/actions.py:450
 msgid "schließen"
 msgstr "close"
 
-#: tastenwerk/actions.py:416
+#: tastenwerk/actions.py:451
 msgid "auf nächsten Monitor"
 msgstr "to next monitor"
 
-#: tastenwerk/actions.py:416
+#: tastenwerk/actions.py:451
 msgid "auf vorherigen Monitor"
 msgstr "to previous monitor"
 
-#: tastenwerk/actions.py:417
+#: tastenwerk/actions.py:452
 msgid "auf nächsten Monitor, maximiert"
 msgstr "to next monitor, maximized"
 
-#: tastenwerk/actions.py:421 tastenwerk/gui/importdlg.py:171 tastenwerk/gui/widgets.py:100 tastenwerk/gui/widgets.py:108
+#: tastenwerk/actions.py:456 tastenwerk/gui/importdlg.py:171 tastenwerk/gui/widgets.py:100 tastenwerk/gui/widgets.py:108
 msgid "Strg"
 msgstr "Ctrl"
 
-#: tastenwerk/actions.py:421 tastenwerk/gui/importdlg.py:172 tastenwerk/gui/widgets.py:100 tastenwerk/gui/widgets.py:108
+#: tastenwerk/actions.py:456 tastenwerk/gui/importdlg.py:172 tastenwerk/gui/widgets.py:100 tastenwerk/gui/widgets.py:108
 msgid "Alt"
 msgstr "Alt"
 
-#: tastenwerk/actions.py:421 tastenwerk/gui/widgets.py:108
+#: tastenwerk/actions.py:456 tastenwerk/gui/widgets.py:108
 msgid "Umschalt"
 msgstr "Shift"
 
-#: tastenwerk/actions.py:422 tastenwerk/actions.py:422 tastenwerk/gui/widgets.py:102 tastenwerk/gui/widgets.py:102
+#: tastenwerk/actions.py:457 tastenwerk/actions.py:457 tastenwerk/gui/widgets.py:102 tastenwerk/gui/widgets.py:102
 msgid "Enter"
 msgstr "Enter"
 
-#: tastenwerk/actions.py:423
+#: tastenwerk/actions.py:458
 msgid "Rücktaste"
 msgstr "Backspace"
 
-#: tastenwerk/actions.py:423 tastenwerk/gui/widgets.py:103
+#: tastenwerk/actions.py:458 tastenwerk/gui/widgets.py:103
 msgid "Entf"
 msgstr "Del"
 
-#: tastenwerk/actions.py:423 tastenwerk/gui/widgets.py:103
+#: tastenwerk/actions.py:458 tastenwerk/gui/widgets.py:103
 msgid "Esc"
 msgstr "Esc"
 
-#: tastenwerk/actions.py:423 tastenwerk/gui/widgets.py:103
+#: tastenwerk/actions.py:458 tastenwerk/gui/widgets.py:103
 msgid "Leertaste"
 msgstr "Space"
 
-#: tastenwerk/actions.py:424 tastenwerk/gui/widgets.py:104
+#: tastenwerk/actions.py:459 tastenwerk/gui/widgets.py:104
 msgid "Ende"
 msgstr "End"
 
-#: tastenwerk/actions.py:424 tastenwerk/gui/widgets.py:105
+#: tastenwerk/actions.py:459 tastenwerk/gui/widgets.py:105
 msgid "Druck"
 msgstr "Print"
 
-#: tastenwerk/actions.py:426
+#: tastenwerk/actions.py:461
 msgid "Nächster Titel"
 msgstr "Next track"
 
-#: tastenwerk/actions.py:426
+#: tastenwerk/actions.py:461
 msgid "Voriger Titel"
 msgstr "Previous track"
 
-#: tastenwerk/actions.py:392
+#: tastenwerk/actions.py:427
 msgid "Claude formuliert …"
 msgstr "Claude is rewriting …"
 
-#: tastenwerk/actions.py:473
+#: tastenwerk/actions.py:508
 msgid "[Zwischenablage]"
 msgstr "[Clipboard]"
 
-#: tastenwerk/actions.py:475 tastenwerk/actions.py:476
+#: tastenwerk/actions.py:510 tastenwerk/actions.py:511
 msgid "[Uhrzeit]"
 msgstr "[Time]"
 
-#: tastenwerk/actions.py:502 tastenwerk/config.py:51 tastenwerk/gui/widgets.py:199
+#: tastenwerk/actions.py:547 tastenwerk/config.py:52 tastenwerk/gui/widgets.py:199
 msgid "Bildschirm sperren"
 msgstr "Lock screen"
 
-#: tastenwerk/actions.py:201 tastenwerk/actions.py:361
+#: tastenwerk/actions.py:233 tastenwerk/actions.py:393
 msgid "Zwischenablage-Verlauf ist nicht verfügbar"
 msgstr "Clipboard history is not available"
 
-#: tastenwerk/actions.py:390
+#: tastenwerk/actions.py:425
 msgid "Kein Text markiert."
 msgstr "No text selected."
 
-#: tastenwerk/actions.py:476
+#: tastenwerk/actions.py:511
 msgid "[Datum]"
 msgstr "[Date]"
 
-#: tastenwerk/actions.py:476
+#: tastenwerk/actions.py:511
 msgid "[Datum + Zeit]"
 msgstr "[Date + time]"
 
-#: tastenwerk/actions.py:520
+#: tastenwerk/actions.py:565
 msgid "Zwischenablage-Verlauf leeren"
 msgstr "Clear clipboard history"
 
-#: tastenwerk/actions.py:520
+#: tastenwerk/actions.py:565
 msgid "Zwischenablage-Verlauf zeigen"
 msgstr "Show clipboard history"
 
-#: tastenwerk/actions.py:484
-msgid "Tasten {keys}"
-msgstr "Keys {keys}"
-
-#: tastenwerk/actions.py:487
-msgid "Tippen „{text}“"
-msgstr "Type “{text}”"
-
-#: tastenwerk/actions.py:490
-msgid "Einfügen „{text}“"
-msgstr "Paste “{text}”"
-
-#: tastenwerk/actions.py:492
+#: tastenwerk/actions.py:524 tastenwerk/actions.py:537
 msgid "Befehl {cmd}"
 msgstr "Command {cmd}"
 
-#: tastenwerk/actions.py:494
+#: tastenwerk/actions.py:526 tastenwerk/actions.py:539
 msgid "Öffnen {target}"
 msgstr "Open {target}"
 
-#: tastenwerk/actions.py:496
+#: tastenwerk/actions.py:529
+msgid "Tasten {keys}"
+msgstr "Keys {keys}"
+
+#: tastenwerk/actions.py:532
+msgid "Tippen „{text}“"
+msgstr "Type “{text}”"
+
+#: tastenwerk/actions.py:535
+msgid "Einfügen „{text}“"
+msgstr "Paste “{text}”"
+
+#: tastenwerk/actions.py:541
 msgid "Fenster: {what}"
 msgstr "Window: {what}"
 
-#: tastenwerk/actions.py:498
+#: tastenwerk/actions.py:543
 msgid "Arbeitsfläche: {n}"
 msgstr "Workspace: {n}"
 
-#: tastenwerk/actions.py:500
+#: tastenwerk/actions.py:545
 msgid "{n} s warten"
 msgstr "Wait {n} s"
 
-#: tastenwerk/actions.py:504
+#: tastenwerk/actions.py:549
 msgid "Hinweis „{text}“"
 msgstr "Notification “{text}”"
 
-#: tastenwerk/actions.py:511
+#: tastenwerk/actions.py:556
 msgid "Programm: {name}"
 msgstr "App: {name}"
 
-#: tastenwerk/actions.py:514
+#: tastenwerk/actions.py:559
 msgid "Bildschirmfoto: {what}"
 msgstr "Screenshot: {what}"
 
-#: tastenwerk/actions.py:523
+#: tastenwerk/actions.py:568
 msgid "Claude: {text}"
 msgstr "Claude: {text}"
 
-#: tastenwerk/actions.py:205
+#: tastenwerk/actions.py:237
 msgid "Im Zwischenablage-Verlauf gibt es keinen Eintrag Nr. {n}"
 msgstr "There is no entry no. {n} in the clipboard history"
 
-#: tastenwerk/actions.py:134
+#: tastenwerk/actions.py:166
 msgid "Tastenwerk: Fehler"
 msgstr "Tastenwerk: error"
 
-#: tastenwerk/actions.py:196
+#: tastenwerk/actions.py:228
 msgid "Programm „{name}“ nicht gefunden"
 msgstr "App “{name}” not found"
 
-#: tastenwerk/actions.py:519
+#: tastenwerk/actions.py:564
 msgid "Letzte Kopie einfügen"
 msgstr "Paste last copy"
 
-#: tastenwerk/actions.py:519
+#: tastenwerk/actions.py:564
 msgid "Vorletzte Kopie einfügen"
 msgstr "Paste second-to-last copy"
 
-#: tastenwerk/actions.py:519
+#: tastenwerk/actions.py:564
 msgid "Verlaufseintrag Nr. {n} einfügen"
 msgstr "Paste history entry no. {n}"
 
-#: tastenwerk/clipboard.py:54
+#: tastenwerk/clipboard.py:52
 msgid "Terminal"
 msgstr "Terminal"
 
-#: tastenwerk/clipboard.py:54 tastenwerk/gui/importdlg.py:62 tastenwerk/gui/prefs.py:85
+#: tastenwerk/clipboard.py:52 tastenwerk/gui/importdlg.py:62 tastenwerk/gui/prefs.py:85
 msgid "Dateien"
 msgstr "Files"
 
-#: tastenwerk/clipboard.py:61
+#: tastenwerk/clipboard.py:59
 msgid "gerade eben"
 msgstr "just now"
 
-#: tastenwerk/clipboard.py:67
+#: tastenwerk/clipboard.py:65
 msgid "gestern"
 msgstr "yesterday"
 
-#: tastenwerk/clipboard.py:68
+#: tastenwerk/clipboard.py:66
 msgid "%d.%m.%Y"
 msgstr "%Y-%m-%d"
 
-#: tastenwerk/clipboard.py:63
+#: tastenwerk/clipboard.py:61
 msgid "vor {n} Min."
 msgstr "{n} min ago"
 
-#: tastenwerk/clipboard.py:65
+#: tastenwerk/clipboard.py:63
 msgid "vor {n} Std."
 msgstr "{n} h ago"
 
-#: tastenwerk/clipboard.py:366 tastenwerk/gui/editor.py:19 tastenwerk/gui/prefs.py:143
+#: tastenwerk/clipboard.py:399 tastenwerk/gui/editor.py:19 tastenwerk/gui/prefs.py:151
 msgid "Zwischenablage"
 msgstr "Clipboard"
 
-#: tastenwerk/clipboard.py:389
+#: tastenwerk/clipboard.py:422
 msgid "Verlauf durchsuchen …"
 msgstr "Search history …"
 
-#: tastenwerk/clipboard.py:392
+#: tastenwerk/clipboard.py:425
 msgid "Nur Angeheftete (Tab)"
 msgstr "Pinned only (Tab)"
 
-#: tastenwerk/clipboard.py:412
+#: tastenwerk/clipboard.py:445
 msgid "↵ Einfügen   ⇧↵ Nur kopieren   Strg+1–9   Strg+P Anheften   Entf Löschen"
 msgstr "↵ Paste   ⇧↵ Copy only   Ctrl+1–9   Ctrl+P Pin   Del Delete"
 
-#: tastenwerk/clipboard.py:493
+#: tastenwerk/clipboard.py:526
 msgid "Löschen (Entf)"
 msgstr "Delete (Del)"
 
-#: tastenwerk/clipboard.py:432
+#: tastenwerk/clipboard.py:465
 msgid "Angeheftet"
 msgstr "Pinned"
 
-#: tastenwerk/clipboard.py:434 tastenwerk/gui/prefs.py:145
+#: tastenwerk/clipboard.py:467 tastenwerk/gui/prefs.py:153
 msgid "Verlauf"
 msgstr "History"
 
-#: tastenwerk/clipboard.py:468
+#: tastenwerk/clipboard.py:501
 msgid "Bild {w}×{h}"
 msgstr "Image {w}×{h}"
 
-#: tastenwerk/clipboard.py:485
+#: tastenwerk/clipboard.py:518
 msgid "Lösen (Strg+P)"
 msgstr "Unpin (Ctrl+P)"
 
-#: tastenwerk/clipboard.py:485
+#: tastenwerk/clipboard.py:518
 msgid "Anheften (Strg+P)"
 msgstr "Pin (Ctrl+P)"
 
-#: tastenwerk/clipboard.py:533 tastenwerk/gui/app.py:288
+#: tastenwerk/clipboard.py:566 tastenwerk/gui/app.py:288
 msgid "Nichts gefunden"
 msgstr "Nothing found"
 
-#: tastenwerk/clipboard.py:476
+#: tastenwerk/clipboard.py:509
 msgid "{n} Zeichen"
 msgid_plural "{n} Zeichen"
 msgstr[0] "{n} character"
 msgstr[1] "{n} characters"
 
-#: tastenwerk/clipboard.py:535
+#: tastenwerk/clipboard.py:568
 msgid "Noch nichts angeheftet\nStrg+P heftet den markierten Eintrag an"
 msgstr "Nothing pinned yet\nCtrl+P pins the selected entry"
 
-#: tastenwerk/clipboard.py:477
+#: tastenwerk/clipboard.py:510
 msgid " · {n} Zeilen"
 msgstr " · {n} lines"
 
-#: tastenwerk/clipboard.py:537
+#: tastenwerk/clipboard.py:570
 msgid "Der Verlauf ist ausgeschaltet\n(Tastenwerk → Einstellungen → Zwischenablage)"
 msgstr "History is turned off\n(Tastenwerk → Preferences → Clipboard)"
 
-#: tastenwerk/clipboard.py:539
+#: tastenwerk/clipboard.py:572
 msgid "Noch leer\nAlles, was du kopierst, erscheint hier"
 msgstr "Still empty\nEverything you copy will show up here"
 
-#: tastenwerk/clipboard_defaults.py:30
+#: tastenwerk/clipboard_defaults.py:31
 msgid "Nie"
 msgstr "Never"
 
-#: tastenwerk/clipboard_defaults.py:30
+#: tastenwerk/clipboard_defaults.py:31
 msgid "Nur Passwörter"
 msgstr "Passwords only"
 
-#: tastenwerk/clipboard_defaults.py:30
+#: tastenwerk/clipboard_defaults.py:31
 msgid "Alles"
 msgstr "Everything"
 
-#: tastenwerk/config.py:43 tastenwerk/gestures.py:106 tastenwerk/gui/widgets.py:187
+#: tastenwerk/config.py:44 tastenwerk/gestures.py:106 tastenwerk/gui/widgets.py:187
 msgid "Tasten senden"
 msgstr "Send keys"
 
-#: tastenwerk/config.py:44
+#: tastenwerk/config.py:45
 msgid "Text tippen"
 msgstr "Type text"
 
-#: tastenwerk/config.py:45
+#: tastenwerk/config.py:46
 msgid "Text einfügen (über Zwischenablage)"
 msgstr "Paste text (via clipboard)"
 
-#: tastenwerk/config.py:46 tastenwerk/gui/widgets.py:191
+#: tastenwerk/config.py:47 tastenwerk/gui/widgets.py:191
 msgid "Befehl ausführen"
 msgstr "Run command"
 
-#: tastenwerk/config.py:47
+#: tastenwerk/config.py:48
 msgid "Datei/URL/Programm öffnen"
 msgstr "Open file/URL/app"
 
-#: tastenwerk/config.py:48
+#: tastenwerk/config.py:49
 msgid "Fenster-Aktion"
 msgstr "Window action"
 
-#: tastenwerk/config.py:49 tastenwerk/gestures.py:108 tastenwerk/gestures.py:131 tastenwerk/gestures.py:131
+#: tastenwerk/config.py:50 tastenwerk/gestures.py:108 tastenwerk/gestures.py:131 tastenwerk/gestures.py:131
 msgid "Arbeitsfläche wechseln"
 msgstr "Switch workspace"
 
-#: tastenwerk/config.py:50 tastenwerk/gui/widgets.py:193
+#: tastenwerk/config.py:51 tastenwerk/gui/widgets.py:193
 msgid "Warten"
 msgstr "Wait"
 
-#: tastenwerk/config.py:52
+#: tastenwerk/config.py:53
 msgid "Benachrichtigung zeigen"
 msgstr "Show notification"
 
-#: tastenwerk/config.py:53
+#: tastenwerk/config.py:54
 msgid "Markierten Text mit Claude umformen"
 msgstr "Rewrite selected text with Claude"
 
-#: tastenwerk/config.py:54 tastenwerk/gui/widgets.py:194 tastenwerk/tray.py:78
+#: tastenwerk/config.py:55 tastenwerk/gui/widgets.py:194 tastenwerk/tray.py:78
 msgid "Zwischenablage-Verlauf"
 msgstr "Clipboard history"
 
-#: tastenwerk/config.py:55 tastenwerk/gui/widgets.py:197
+#: tastenwerk/config.py:56 tastenwerk/gui/widgets.py:197
 msgid "Bildschirmfoto"
 msgstr "Screenshot"
 
-#: tastenwerk/config.py:56
+#: tastenwerk/config.py:57
 msgid "Programm öffnen oder wechseln"
 msgstr "Open or switch to app"
 
-#: tastenwerk/config.py:59
+#: tastenwerk/config.py:60
 msgid "Nächstes Fenster des Programms"
 msgstr "Next window of the app"
 
-#: tastenwerk/config.py:59 tastenwerk/gestures.py:107
+#: tastenwerk/config.py:60 tastenwerk/gestures.py:107
 msgid "Minimieren"
 msgstr "Minimize"
 
-#: tastenwerk/config.py:59
+#: tastenwerk/config.py:60
 msgid "Nichts tun"
 msgstr "Do nothing"
 
-#: tastenwerk/config.py:61
+#: tastenwerk/config.py:62
 msgid "Bereich auswählen"
 msgstr "Select area"
 
-#: tastenwerk/config.py:61
+#: tastenwerk/config.py:62
 msgid "Ganzer Bildschirm"
 msgstr "Entire screen"
 
-#: tastenwerk/config.py:61
+#: tastenwerk/config.py:62
 msgid "Aktuelles Fenster"
 msgstr "Current window"
 
@@ -422,7 +422,7 @@ msgstr "Clipboard history cleared (pinned entries kept)"
 msgid "{h} Kürzel, {a} Tastenfolgen, {g} Gesten aktiv"
 msgstr "{h} shortcuts, {a} abbreviations, {g} gestures active"
 
-#: tastenwerk/daemon.py:174
+#: tastenwerk/daemon.py:173
 msgid "Tastenwerk: Konfiguration fehlerhaft"
 msgstr "Tastenwerk: configuration error"
 
@@ -974,7 +974,7 @@ msgstr "Which text"
 msgid "Regel bearbeiten"
 msgstr "Edit rule"
 
-#: tastenwerk/gui/editor.py:376 tastenwerk/gui/prefs.py:258
+#: tastenwerk/gui/editor.py:376 tastenwerk/gui/prefs.py:255 tastenwerk/gui/prefs.py:296
 msgid "Abbrechen"
 msgstr "Cancel"
 
@@ -1026,7 +1026,7 @@ msgstr "In all apps"
 msgid "Nur in"
 msgstr "Only in"
 
-#: tastenwerk/gui/editor.py:470 tastenwerk/gui/prefs.py:204
+#: tastenwerk/gui/editor.py:470 tastenwerk/gui/prefs.py:218
 msgid "Programm hinzufügen"
 msgstr "Add app"
 
@@ -1230,7 +1230,7 @@ msgstr "Update"
 msgid "Beibehalten"
 msgstr "Keep"
 
-#: tastenwerk/gui/importdlg.py:406
+#: tastenwerk/gui/importdlg.py:410
 msgid ".\nAusgeschaltete Regeln findest du unter „Zu prüfen“."
 msgstr ".\nYou'll find disabled rules under “To review”."
 
@@ -1242,7 +1242,7 @@ msgstr "Manual work"
 msgid "nicht übertragbar"
 msgstr "not transferable"
 
-#: tastenwerk/gui/importdlg.py:311
+#: tastenwerk/gui/importdlg.py:312
 msgid "überall"
 msgstr "everywhere"
 
@@ -1286,63 +1286,63 @@ msgstr "Which apps replace your Mac apps?"
 msgid "Regeln, die auf dem Mac nur in einem Programm galten, brauchen das passende Linux-Programm."
 msgstr "Rules that only applied in one app on the Mac need the matching Linux app."
 
-#: tastenwerk/gui/importdlg.py:280
+#: tastenwerk/gui/importdlg.py:281
 msgid "Außerdem"
 msgstr "Also"
 
-#: tastenwerk/gui/importdlg.py:281
+#: tastenwerk/gui/importdlg.py:282
 msgid "Schon vorhanden"
 msgstr "Already present"
 
-#: tastenwerk/gui/importdlg.py:281
+#: tastenwerk/gui/importdlg.py:282
 msgid "Seit dem letzten Import unverändert – deine Anpassungen bleiben"
 msgstr "Unchanged since the last import – your adjustments are kept"
 
-#: tastenwerk/gui/importdlg.py:282
+#: tastenwerk/gui/importdlg.py:283
 msgid "Früher bewusst weggelassen"
 msgstr "Deliberately skipped earlier"
 
-#: tastenwerk/gui/importdlg.py:282
+#: tastenwerk/gui/importdlg.py:283
 msgid "Wird nicht erneut angeboten"
 msgstr "Will not be offered again"
 
-#: tastenwerk/gui/importdlg.py:283
+#: tastenwerk/gui/importdlg.py:284
 msgid "Programm nicht zugeordnet"
 msgstr "App not assigned"
 
-#: tastenwerk/gui/importdlg.py:283
+#: tastenwerk/gui/importdlg.py:284
 msgid "Ohne passendes Linux-Programm"
 msgstr "No matching Linux app"
 
-#: tastenwerk/gui/importdlg.py:284
+#: tastenwerk/gui/importdlg.py:285
 msgid "Nicht übertragbar"
 msgstr "Not transferable"
 
-#: tastenwerk/gui/importdlg.py:284
+#: tastenwerk/gui/importdlg.py:285
 msgid "Gesten, Touch Bar, Remote"
 msgstr "Gestures, Touch Bar, Remote"
 
-#: tastenwerk/gui/importdlg.py:304
+#: tastenwerk/gui/importdlg.py:305
 msgid "Importieren"
 msgstr "Import"
 
-#: tastenwerk/gui/importdlg.py:306
+#: tastenwerk/gui/importdlg.py:307
 msgid "Regeln prüfen"
 msgstr "Review rules"
 
-#: tastenwerk/gui/importdlg.py:403
+#: tastenwerk/gui/importdlg.py:407
 msgid "{on} Regeln aktiv übernommen, {off} ausgeschaltet zum Nacharbeiten"
 msgstr "{on} rules imported as active, {off} disabled for later review"
 
-#: tastenwerk/gui/importdlg.py:407
+#: tastenwerk/gui/importdlg.py:411
 msgid "Import abgeschlossen"
 msgstr "Import complete"
 
-#: tastenwerk/gui/importdlg.py:409
+#: tastenwerk/gui/importdlg.py:413
 msgid "Bericht öffnen"
 msgstr "Open report"
 
-#: tastenwerk/gui/importdlg.py:411 tastenwerk/gui/importdlg.py:417
+#: tastenwerk/gui/importdlg.py:415 tastenwerk/gui/importdlg.py:421
 msgid "Fertig"
 msgstr "Done"
 
@@ -1383,38 +1383,38 @@ msgid "Gleiche Position wie ⌘ auf der Mac-Tastatur"
 msgstr "Same position as ⌘ on the Mac keyboard"
 
 #: tastenwerk/gui/importdlg.py:263
-msgid "Vorschläge sind voreingestellt. „Ausgeschaltet“ übernimmt die Regel, damit du sie später in Ruhe fertig machen kannst."
-msgstr "Suggestions are preselected. “Disabled” imports the rule so you can finish it later at your own pace."
+msgid "Vorschläge sind voreingestellt. „Ausgeschaltet“ übernimmt die Regel, damit du sie später in Ruhe fertig machen kannst. Regeln mit Befehlen oder Links aus dem Preset bleiben ausgeschaltet, bis du sie geprüft hast."
+msgstr "Suggestions are preselected. “Switched off” imports the rule so you can finish it later. Rules with commands or links from the preset stay switched off until you have checked them."
 
-#: tastenwerk/gui/importdlg.py:265
+#: tastenwerk/gui/importdlg.py:266
 msgid "Alle übernehmen"
 msgstr "Import all"
 
-#: tastenwerk/gui/importdlg.py:275
+#: tastenwerk/gui/importdlg.py:276
 msgid "Diese Regeln gibt es schon – im Preset haben sie sich verändert."
 msgstr "These rules already exist – they have changed in the preset."
 
-#: tastenwerk/gui/importdlg.py:295
+#: tastenwerk/gui/importdlg.py:296
 msgid "Nichts Neues"
 msgstr "Nothing new"
 
-#: tastenwerk/gui/importdlg.py:296
+#: tastenwerk/gui/importdlg.py:297
 msgid "Deine Regeln sind auf dem Stand dieser Presets."
 msgstr "Your rules are up to date with these presets."
 
-#: tastenwerk/gui/importdlg.py:351
+#: tastenwerk/gui/importdlg.py:355
 msgid "{n} übernehmen"
 msgstr "Import {n}"
 
-#: tastenwerk/gui/importdlg.py:351
+#: tastenwerk/gui/importdlg.py:355
 msgid "{n} ausgeschaltet"
 msgstr "{n} disabled"
 
-#: tastenwerk/gui/importdlg.py:354
+#: tastenwerk/gui/importdlg.py:358
 msgid "{n} weglassen"
 msgstr "Skip {n}"
 
-#: tastenwerk/gui/importdlg.py:405
+#: tastenwerk/gui/importdlg.py:409
 msgid ", {up} aktualisiert"
 msgstr ", {up} updated"
 
@@ -1426,23 +1426,23 @@ msgstr "{n} triggers found"
 msgid "Nicht übernehmen"
 msgstr "Don't import"
 
-#: tastenwerk/gui/importdlg.py:319
+#: tastenwerk/gui/importdlg.py:322
 msgid "\nbisher: {trigger} → "
 msgstr "\npreviously: {trigger} → "
 
-#: tastenwerk/gui/importdlg.py:353
+#: tastenwerk/gui/importdlg.py:357
 msgid "{n} aktualisieren"
 msgstr "Update {n}"
 
-#: tastenwerk/gui/importdlg.py:379
+#: tastenwerk/gui/importdlg.py:383
 msgid "Vor dem Einschalten prüfen"
 msgstr "Check before enabling"
 
-#: tastenwerk/gui/importdlg.py:385
+#: tastenwerk/gui/importdlg.py:389
 msgid "Programm weggelassen"
 msgstr "App skipped"
 
-#: tastenwerk/gui/importdlg.py:389
+#: tastenwerk/gui/importdlg.py:393
 msgid "Import fehlgeschlagen"
 msgstr "Import failed"
 
@@ -1450,7 +1450,7 @@ msgstr "Import failed"
 msgid "Neu ({n})"
 msgstr "New ({n})"
 
-#: tastenwerk/gui/importdlg.py:274
+#: tastenwerk/gui/importdlg.py:275
 msgid "In BetterTouchTool geändert ({n})"
 msgstr "Changed in BetterTouchTool ({n})"
 
@@ -1530,39 +1530,51 @@ msgstr "Milliseconds per character – increase if apps drop characters"
 msgid "Zeitlimit (Sekunden)"
 msgstr "Timeout (seconds)"
 
-#: tastenwerk/gui/prefs.py:152
+#: tastenwerk/gui/prefs.py:142
+msgid "Claude darf Regeln lesen und ändern"
+msgstr "Claude may read and change rules"
+
+#: tastenwerk/gui/prefs.py:143
+msgid "Aus: Der MCP-Server lehnt sofort jeden Zugriff ab"
+msgstr "Off: the MCP server immediately refuses all access"
+
+#: tastenwerk/gui/prefs.py:160
 msgid "Verlauf mitschreiben"
 msgstr "Record history"
 
-#: tastenwerk/gui/prefs.py:152
+#: tastenwerk/gui/prefs.py:160
 msgid "Aus: Es wird nichts mehr gespeichert, der bisherige Verlauf bleibt"
 msgstr "Off: nothing new is saved, the existing history stays"
 
-#: tastenwerk/gui/prefs.py:153
+#: tastenwerk/gui/prefs.py:161
 msgid "Bilder merken"
 msgstr "Remember images"
 
-#: tastenwerk/gui/prefs.py:153
+#: tastenwerk/gui/prefs.py:161
 msgid "Kopierte Bilder und Bildschirmfotos"
 msgstr "Copied images and screenshots"
 
-#: tastenwerk/gui/prefs.py:154
+#: tastenwerk/gui/prefs.py:162
 msgid "Eingefügtes nach oben"
 msgstr "Pasted entries move to the top"
 
-#: tastenwerk/gui/prefs.py:154
+#: tastenwerk/gui/prefs.py:162
 msgid "Ein eingefügter Eintrag rückt an die Spitze"
 msgstr "A pasted entry moves to the top"
 
-#: tastenwerk/gui/prefs.py:169
+#: tastenwerk/gui/prefs.py:183
 msgid "Höchstens Einträge"
 msgstr "Maximum entries"
 
-#: tastenwerk/gui/prefs.py:183
+#: tastenwerk/gui/prefs.py:197
 msgid "Nach (Sekunden)"
 msgstr "After (seconds)"
 
-#: tastenwerk/gui/prefs.py:259 tastenwerk/gui/prefs.py:180 tastenwerk/gui/prefs.py:215
+#: tastenwerk/gui/prefs.py:256
+msgid "Verschieben"
+msgstr "Move"
+
+#: tastenwerk/gui/prefs.py:297 tastenwerk/gui/prefs.py:194 tastenwerk/gui/prefs.py:229
 msgid "Leeren"
 msgstr "Clear"
 
@@ -1638,135 +1650,171 @@ msgstr "Quality"
 msgid "Erweitert"
 msgstr "Advanced"
 
-#: tastenwerk/gui/prefs.py:146
+#: tastenwerk/gui/prefs.py:138
+msgid "Regeln mit Claude einrichten (MCP)"
+msgstr "Set up rules with Claude (MCP)"
+
+#: tastenwerk/gui/prefs.py:139
+msgid "Betrifft Claude Code, wenn Tastenwerk dort mit „tastenwerk mcp --install“ eingetragen ist. Regeln, die Befehle ausführen können, legt Claude nur ausgeschaltet an."
+msgstr "Applies to Claude Code once Tastenwerk was added there with “tastenwerk mcp --install”. Claude can only create rules that run commands switched off."
+
+#: tastenwerk/gui/prefs.py:154
 msgid "Merkt sich, was du kopierst. Abrufen über eine Regel mit der Aktion „Zwischenablage-Verlauf“ – z. B. Super+Shift+V."
 msgstr "Remembers what you copy. Open it with a rule using the action “Clipboard history” – e.g. Super+Shift+V."
 
-#: tastenwerk/gui/prefs.py:156
+#: tastenwerk/gui/prefs.py:163
+msgid "Speicherort"
+msgstr "Storage"
+
+#: tastenwerk/gui/prefs.py:170
 msgid "1 Stunde"
 msgstr "1 hour"
 
-#: tastenwerk/gui/prefs.py:156
+#: tastenwerk/gui/prefs.py:170
 msgid "4 Stunden"
 msgstr "4 hours"
 
-#: tastenwerk/gui/prefs.py:156
+#: tastenwerk/gui/prefs.py:170
 msgid "8 Stunden"
 msgstr "8 hours"
 
-#: tastenwerk/gui/prefs.py:156
+#: tastenwerk/gui/prefs.py:170
 msgid "1 Tag"
 msgstr "1 day"
 
-#: tastenwerk/gui/prefs.py:156
+#: tastenwerk/gui/prefs.py:170
 msgid "3 Tage"
 msgstr "3 days"
 
-#: tastenwerk/gui/prefs.py:157
+#: tastenwerk/gui/prefs.py:171
 msgid "1 Woche"
 msgstr "1 week"
 
-#: tastenwerk/gui/prefs.py:157
+#: tastenwerk/gui/prefs.py:171
 msgid "2 Wochen"
 msgstr "2 weeks"
 
-#: tastenwerk/gui/prefs.py:157
+#: tastenwerk/gui/prefs.py:171
 msgid "30 Tage"
 msgstr "30 days"
 
-#: tastenwerk/gui/prefs.py:157
+#: tastenwerk/gui/prefs.py:171
 msgid "90 Tage"
 msgstr "90 days"
 
-#: tastenwerk/gui/prefs.py:157
+#: tastenwerk/gui/prefs.py:171
 msgid "1 Jahr"
 msgstr "1 year"
 
-#: tastenwerk/gui/prefs.py:158
+#: tastenwerk/gui/prefs.py:172
 msgid "Unbegrenzt"
 msgstr "Unlimited"
 
-#: tastenwerk/gui/prefs.py:162
+#: tastenwerk/gui/prefs.py:176
 msgid "Aufbewahren"
 msgstr "Keep for"
 
-#: tastenwerk/gui/prefs.py:162
+#: tastenwerk/gui/prefs.py:176
 msgid "Ältere Einträge verschwinden automatisch · Angeheftetes bleibt immer"
 msgstr "Older entries disappear automatically · pinned entries always stay"
 
-#: tastenwerk/gui/prefs.py:175
+#: tastenwerk/gui/prefs.py:189
 msgid "Zwischenablage automatisch leeren"
 msgstr "Clear clipboard automatically"
 
-#: tastenwerk/gui/prefs.py:176
+#: tastenwerk/gui/prefs.py:190
 msgid "Nach der eingestellten Zeit lässt sich die letzte Kopie nicht mehr einfügen. „Nur Passwörter“ meint Kopien aus den Programmen unten und als Passwort markierte Inhalte. Kopierst du vorher etwas Neues, beginnt die Zeit neu."
 msgstr "After the set time, the last copy can no longer be pasted. “Passwords only” means copies from the apps below and content marked as a password. If you copy something new before then, the timer restarts."
 
-#: tastenwerk/gui/prefs.py:200
+#: tastenwerk/gui/prefs.py:214
 msgid "Nicht mitschreiben aus"
 msgstr "Don't record from"
 
-#: tastenwerk/gui/prefs.py:201
+#: tastenwerk/gui/prefs.py:215
 msgid "Kopien aus diesen Programmen landen nie im Verlauf und gelten als Passwörter – gedacht für Passwort-Manager."
 msgstr "Copies from these apps never end up in the history and count as passwords – meant for password managers."
 
-#: tastenwerk/gui/prefs.py:213
+#: tastenwerk/gui/prefs.py:227
 msgid "Gespeicherte Einträge"
 msgstr "Saved entries"
 
-#: tastenwerk/gui/prefs.py:214
+#: tastenwerk/gui/prefs.py:228
 msgid "Liegt nur auf diesem Rechner, nur für dich lesbar"
 msgstr "Stored only on this computer, readable only by you"
 
-#: tastenwerk/gui/prefs.py:225
+#: tastenwerk/gui/prefs.py:238
+msgid "Verlauf verschwindet beim Abmelden oder Neustart, auch Angeheftetes"
+msgstr "History disappears when you log out or restart, including pinned entries"
+
+#: tastenwerk/gui/prefs.py:240
+msgid "Verlauf bleibt nach einem Neustart erhalten, unverschlüsselt"
+msgstr "History survives a restart, unencrypted"
+
+#: tastenwerk/gui/prefs.py:252
+msgid "Verlauf in den Arbeitsspeicher verschieben?"
+msgstr "Move history to memory?"
+
+#: tastenwerk/gui/prefs.py:253
+msgid "Der bisherige Verlauf wird von der Festplatte gelöscht. Beim nächsten Abmelden oder Neustart ist er weg, auch die angehefteten Einträge."
+msgstr "The existing history is deleted from the disk. It will be gone the next time you log out or restart, including pinned entries."
+
+#: tastenwerk/gui/prefs.py:263
 msgid "{n} Eintrag"
 msgid_plural "{n} Einträge"
 msgstr[0] "{n} entry"
 msgstr[1] "{n} entries"
 
-#: tastenwerk/gui/prefs.py:256
+#: tastenwerk/gui/prefs.py:294
 msgid "Verlauf leeren?"
 msgstr "Clear history?"
 
-#: tastenwerk/gui/prefs.py:257
+#: tastenwerk/gui/prefs.py:295
 msgid "Alle Einträge außer den angehefteten werden gelöscht. Das lässt sich nicht rückgängig machen."
 msgstr "All entries except pinned ones will be deleted. This cannot be undone."
 
-#: tastenwerk/gui/prefs.py:291
+#: tastenwerk/gui/prefs.py:329
 msgid "Claude Code ist nicht installiert"
 msgstr "Claude Code is not installed"
 
-#: tastenwerk/gui/prefs.py:292
+#: tastenwerk/gui/prefs.py:330
 msgid "Im Terminal: curl -fsSL https://claude.ai/install.sh | bash"
 msgstr "In a terminal: curl -fsSL https://claude.ai/install.sh | bash"
 
-#: tastenwerk/gui/prefs.py:227
+#: tastenwerk/gui/prefs.py:265
 msgid ", davon {n} angeheftet"
 msgstr ", {n} of them pinned"
 
-#: tastenwerk/gui/prefs.py:240 tastenwerk/gui/widgets.py:330
+#: tastenwerk/gui/prefs.py:278 tastenwerk/gui/widgets.py:330
 msgid "Entfernen"
 msgstr "Remove"
 
-#: tastenwerk/gui/prefs.py:297
+#: tastenwerk/gui/prefs.py:335
 msgid "Verbunden"
 msgstr "Connected"
 
-#: tastenwerk/gui/prefs.py:298
+#: tastenwerk/gui/prefs.py:336
 msgid "über dein Claude-Abo"
 msgstr "via your Claude subscription"
 
-#: tastenwerk/gui/prefs.py:304
+#: tastenwerk/gui/prefs.py:342
 msgid "Nicht angemeldet"
 msgstr "Not signed in"
 
-#: tastenwerk/gui/prefs.py:305
+#: tastenwerk/gui/prefs.py:343
 msgid "Einmal mit deinem Claude-Konto anmelden"
 msgstr "Sign in once with your Claude account"
 
 #: tastenwerk/gui/prefs.py:54
 msgid "Automatisch ({lang})"
 msgstr "Automatic ({lang})"
+
+#: tastenwerk/gui/prefs.py:164
+msgid "Festplatte"
+msgstr "Disk"
+
+#: tastenwerk/gui/prefs.py:164
+msgid "Arbeitsspeicher"
+msgstr "Memory (RAM)"
 
 #: tastenwerk/gui/prefs.py:40
 msgid "Autostart an"
@@ -1776,29 +1824,29 @@ msgstr "Autostart on"
 msgid "Autostart aus"
 msgstr "Autostart off"
 
-#: tastenwerk/gui/prefs.py:161
+#: tastenwerk/gui/prefs.py:175
 msgid "{n} Stunden"
 msgstr "{n} hours"
 
-#: tastenwerk/gui/prefs.py:188
+#: tastenwerk/gui/prefs.py:202
 msgid "= {m} Min. {s} s"
 msgstr "= {m} min {s} s"
 
-#: tastenwerk/gui/prefs.py:266
+#: tastenwerk/gui/prefs.py:304
 msgid "{n} Eintrag gelöscht"
 msgid_plural "{n} Einträge gelöscht"
 msgstr[0] "{n} entry deleted"
 msgstr[1] "{n} entries deleted"
 
-#: tastenwerk/gui/prefs.py:298
+#: tastenwerk/gui/prefs.py:336
 msgid "über {method}"
 msgstr "via {method}"
 
-#: tastenwerk/gui/prefs.py:299
+#: tastenwerk/gui/prefs.py:337
 msgid "Angemeldet {via}"
 msgstr "Signed in {via}"
 
-#: tastenwerk/gui/prefs.py:189
+#: tastenwerk/gui/prefs.py:203
 msgid "= {m} Min."
 msgstr "= {m} min"
 
@@ -1993,6 +2041,10 @@ msgstr "Press keys …"
 #: tastenwerk/gui/widgets.py:504
 msgid "Geste aufnehmen"
 msgstr "Record gesture"
+
+#: tastenwerk/importer/wizard.py:767
+msgid "Führt einen Befehl aus oder öffnet ein Ziel aus dem Preset – vor dem Einschalten prüfen"
+msgstr "Runs a command or opens a target from the preset – check before switching it on"
 
 #: tastenwerk/store.py:200
 msgid "Regel"
